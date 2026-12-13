@@ -11,14 +11,14 @@ export function registerCommand(
 }
 
 
-export function runCommand(
+export async function runCommand(
     registry: CommandsRegistry,
     cmdName: string,
     ...args: string[]
-): void {
+): Promise<void> {
     const handler = registry[cmdName]
     if (handler === undefined){
-        throw new Error("Unknown command: unknown");
+        throw new Error(`Unknown command: ${cmdName}`);
     }
-    handler(cmdName, ...args);
+    await handler(cmdName, ...args);
 }

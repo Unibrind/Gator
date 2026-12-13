@@ -1,9 +1,12 @@
-import { runCommand } from "./commands"
-import { handlerLogin } from "./handlerLogin"
-import { CommandsRegistry } from "./CommandsRegistry"
-import { registerCommand } from "./commands"
+import { runCommand } from "./commands";
+import { handlerLogin } from "./handlerLogin";
+import { CommandsRegistry } from "./CommandsRegistry";
+import { registerCommand } from "./commands";
+import { handlerRegister } from "./commands/users";
+import { handlerReset } from "./commands/reset";
+import { handlerUsers } from "./commands/users";
 
-function main() {
+async function main() {
   const args = process.argv;
   const newArgs = args.slice(2);
 
@@ -18,7 +21,12 @@ function main() {
 
   try {
     registerCommand(registry, "login", handlerLogin);
-    runCommand(registry, cmdName, ...cmdArgs);
+    registerCommand(registry, "register", handlerRegister);
+    registerCommand(registry, "reset", handlerReset);
+    registerCommand(registry, "users", handlerUsers);
+
+    await runCommand(registry, cmdName, ...cmdArgs);
+    process.exit(0);
   }
   catch (error) {
       if (error instanceof Error) {

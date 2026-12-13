@@ -14,3 +14,12 @@ export async function getUser(name: string) {
     .limit(1);
     return result;
 }
+
+export async function deleteAllUsers() {
+  await db.delete(users)
+}
+
+export async function getUsers() {
+    const result = await db.select().from(users);
+    return result;
+}
