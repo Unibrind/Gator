@@ -2,6 +2,9 @@ import { readConfig } from "../config";
 import { getUser } from "../lib/db/queries/users";
 import { createFeed, printFeed, getFeeds} from "../lib/db/queries/feeds";
 import { CommandHandler } from "../CommandHandler";
+import { getFeedByURL } from "../lib/db/queries/feeds";
+import { createFeedFollow } from "../lib/db/queries/feed_follows";
+import { getFeedFollowsForUser } from "../lib/db/queries/feed_follows";
 
 
 export const addfeed:CommandHandler = async (cmdName, ...args) =>{
@@ -17,7 +20,9 @@ export const addfeed:CommandHandler = async (cmdName, ...args) =>{
     }
 
     const feed = await createFeed(args[0], args[1],user.id);
+    await createFeedFollow(user.id, feed.id);
     printFeed(feed, user);
+
 }
 
 
@@ -30,5 +35,42 @@ export const handlerFeeds:CommandHandler = async (cmdName, ...args) =>{
             ${item.feedUrl}
             ${item.userName}
             `)
+    }
+}
+
+
+export const handlerFollow: CommandHandler = async (cmdName, ...args) => {
+    
+    if (args[0] === undefined){
+        throw new Error("URL is necessery");
+    }
+    const validObj = readConfig();
+
+    const currentUserName = await getUser(validObj.currentUserName);
+    const feedByURL = await getFeedByURL(args[0]);
+    if (currentUserName === undefined){
+        throw new Error("aucun utilisateur.");
+    }
+    if (feedByURL === undefined){
+        throw new Error("aucun flux RSS.");
+    }
+    const result = await createFeedFollow((currentUserName).id, feedByURL.feedData.id);
+
+    console.log(`
+        ${result.feedName}
+        ${result.userName}`)
+};
+
+export const handlerFollowing: CommandHandler = async(cmdName, ...args) => {
+    const validObj = readConfig();
+
+    const currentUserName = await getUser(validObj.currentUserName);
+    if (currentUserName === undefined){
+        throw new Error("aucun utilisateur.");
+    }
+
+    const result = await getFeedFollowsForUser(currentUserName.id);
+    for (let item of result){
+        console.log(item.feedName);
     }
 }
