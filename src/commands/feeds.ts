@@ -1,6 +1,7 @@
 import { createFeed, printFeed, getFeeds, getFeedByURL} from "../lib/db/queries/feeds";
 import { CommandHandler, UserCommandHandler } from "../CommandHandler";
-import { createFeedFollow, getFeedFollowsForUser } from "../lib/db/queries/feed_follows";
+import { createFeedFollow, getFeedFollowsForUser, commandUnfollow } from "../lib/db/queries/feed_follows";
+
 
 
 export const addfeed:UserCommandHandler = async (cmdName, user, ...args) =>{
@@ -47,4 +48,18 @@ export const handlerFollowing: UserCommandHandler = async(cmdName, user, ...args
     for (let item of result){
         console.log(item.feedName);
     }
+}
+
+
+export const handlerUnfollow: UserCommandHandler = async(cmdName, user, ...args) => {
+    if (args[0] === undefined) {
+        throw new Error("URL is necessery");
+    }
+
+    const feedByURL = await getFeedByURL(args[0]);
+    if (feedByURL === undefined) {
+        throw new Error("aucun flux RSS.");
+    }
+
+    await commandUnfollow(user.id, feedByURL.feedData.id);
 }

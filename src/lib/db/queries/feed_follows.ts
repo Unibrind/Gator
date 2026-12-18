@@ -1,5 +1,5 @@
 import { db } from "..";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { feed_follows, feeds, users } from "../schema";
 
 
@@ -38,4 +38,16 @@ export async function getFeedFollowsForUser(userId: string) {
     .where(eq(feed_follows.user_id, userId));
 
     return result;
+}
+
+
+export async function commandUnfollow(userId: string, feedId: string) {
+    await db
+    .delete(feed_follows)
+    .where(
+        and(
+            eq(feed_follows.user_id, userId),
+            eq(feed_follows.feed_id, feedId)
+        )
+    );
 }

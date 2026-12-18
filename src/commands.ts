@@ -2,6 +2,7 @@ import { CommandsRegistry } from "./CommandsRegistry"
 import { CommandHandler } from "./CommandHandler"
 
 
+
 export function registerCommand(
     registry: CommandsRegistry,
     cmdName: string,
