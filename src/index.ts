@@ -1,15 +1,11 @@
-import { runCommand } from "./commands";
+import { runCommand , registerCommand } from "./commands";
 import { handlerLogin } from "./handlerLogin";
 import { CommandsRegistry } from "./CommandsRegistry";
-import { registerCommand } from "./commands";
-import { handlerRegister } from "./commands/users";
+import { handlerRegister, handlerUsers } from "./commands/users";
 import { handlerReset } from "./commands/reset";
-import { handlerUsers } from "./commands/users";
 import { handlerAgg } from "./commands/agg";
-import { addfeed } from "./commands/feeds";
-import { handlerFeeds } from "./commands/feeds";
-import { handlerFollow } from "./commands/feeds";
-import { handlerFollowing } from "./commands/feeds";
+import { addfeed, handlerFollowing, handlerFollow, handlerFeeds } from "./commands/feeds";
+import { middlewareLoggedIn } from "./middleware";
 
 async function main() {
   const args = process.argv;
@@ -30,10 +26,10 @@ async function main() {
     registerCommand(registry, "reset", handlerReset);
     registerCommand(registry, "users", handlerUsers);
     registerCommand(registry, "agg", handlerAgg);
-    registerCommand(registry, "addfeed", addfeed);
     registerCommand(registry, "feeds", handlerFeeds);
-    registerCommand(registry, "follow", handlerFollow);
-    registerCommand(registry, "following", handlerFollowing);
+    registerCommand(registry,"addfeed",middlewareLoggedIn(addfeed));
+    registerCommand(registry,"follow",middlewareLoggedIn(handlerFollow));
+    registerCommand(registry,"following",middlewareLoggedIn(handlerFollowing));
 
     await runCommand(registry, cmdName, ...cmdArgs);
     process.exit(0);
