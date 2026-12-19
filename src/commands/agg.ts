@@ -1,6 +1,7 @@
 import { fetchFeed } from "../rss";
 import { CommandHandler } from "../CommandHandler";
 import { getNextFeedToFetch, markFeedFetched } from "../lib/db/queries/feeds";
+import { createPost } from "../lib/db/queries/posts";
 
 function handleError(error: unknown) {
     console.error(error);
@@ -37,7 +38,12 @@ export async function scrapeFeeds() {
     await markFeedFetched(result.id);
 
     for (let item of fetchFeedResult.channel.item) {
-        console.log(item.title);
+        await createPost(
+            item.title, 
+            item.link, 
+            item.description, 
+            new Date(item.pubDate), 
+            result.id);
     }
 }
 

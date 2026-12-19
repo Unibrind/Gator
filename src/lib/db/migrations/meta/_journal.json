@@ -29,6 +29,13 @@
       "when": 1797615720893,
       "tag": "0003_unknown_vengeance",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797687680242,
+      "tag": "0004_quiet_vargas",
+      "breakpoints": true
     }
   ]
 }

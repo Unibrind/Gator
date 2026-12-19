@@ -33,7 +33,8 @@ export async function getFeedFollowsForUser(userId: string) {
         feedName: feeds.name,
         userName: users.name
     })
-    .from(feed_follows).innerJoin(feeds, eq(feed_follows.feed_id, feeds.id))
+    .from(feed_follows)
+    .innerJoin(feeds, eq(feed_follows.feed_id, feeds.id))
     .innerJoin(users, eq(feed_follows.user_id, users.id))
     .where(eq(feed_follows.user_id, userId));
 

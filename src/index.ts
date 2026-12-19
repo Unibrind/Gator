@@ -6,6 +6,7 @@ import { handlerReset } from "./commands/reset";
 import { handlerAgg } from "./commands/agg";
 import { addfeed, handlerFollowing, handlerFollow, handlerFeeds, handlerUnfollow } from "./commands/feeds";
 import { middlewareLoggedIn } from "./middleware";
+import { handlerBrowse } from "./commands/posts";
 
 async function main() {
   const args = process.argv;
@@ -32,6 +33,7 @@ async function main() {
     registerCommand(registry,"follow",middlewareLoggedIn(handlerFollow));
     registerCommand(registry,"following",middlewareLoggedIn(handlerFollowing));
     registerCommand(registry,"unfollow",middlewareLoggedIn(handlerUnfollow));
+    registerCommand(registry,"browse",middlewareLoggedIn(handlerBrowse));
 
     await runCommand(registry, cmdName, ...cmdArgs);
     process.exit(0);
